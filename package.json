@@ -106,5 +106,5 @@
   "files": [
     "dist"
   ],
-  "packageManager": "pnpm@12.24.0"
+  "packageManager": "pnpm@12.26.0"
 }
