@@ -28,3 +28,27 @@ const photoQuestion: Question = {
   correctAnswer: '1',
 };
 ```
+
+## Question image dimensions
+
+The default UI applies these CSS variables to `questionPic` in both the active question and result review. Photo answer choices and images embedded in Markdown retain their existing styles.
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `--quiz-question-image-width` | `auto` | Preferred inline size, for example `320px` or `100%`. |
+| `--quiz-question-image-height` | `auto` | Block size. Keep `auto` to preserve the image's natural aspect ratio. |
+| `--quiz-question-image-max-width` | `100%` | Maximum inline size, always capped at the available container width. |
+| `--quiz-question-image-fit` | `contain` | Fit inside a sized box. `cover` fills the box and may crop the image. |
+
+Set variables on a wrapper or scope overrides to your quiz container:
+
+```css
+.my-quiz .react-quiz-container {
+  --quiz-question-image-width: 320px;
+  --quiz-question-image-height: 160px;
+  --quiz-question-image-max-width: 100%;
+  --quiz-question-image-fit: contain;
+}
+```
+
+To limit width without a fixed-height box, set only width or max-width and leave height as `auto`. Variables inherit from the wrapper and can change without resetting the session. Try the fit selector in the [photos example](./examples/photos.mdx).

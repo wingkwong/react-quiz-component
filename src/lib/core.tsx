@@ -126,7 +126,7 @@ function Core({
               <span className="question-marks">{appLocale.marksOfQuestion.replace('<marks>', String(question.point))}</span>
             </h3>
             {question.questionPic && (
-              <img src={question.questionPic} alt={question.questionPicAlt ?? 'Question illustration'} />
+              <img className="question-image" src={question.questionPic} alt={question.questionPicAlt ?? 'Question illustration'} />
             )}
             {renderTags(
               questionAnswerSelectionType,
@@ -232,7 +232,7 @@ function Core({
                 <span className="question-marks">{appLocale.marksOfQuestion.replace('<marks>', String(activeQuestion?.point))}</span>
               </h3>
               {activeQuestion && activeQuestion.questionPic && (
-                <img src={activeQuestion.questionPic} alt={activeQuestion.questionPicAlt ?? 'Question illustration'} />
+                <img className="question-image" src={activeQuestion.questionPic} alt={activeQuestion.questionPicAlt ?? 'Question illustration'} />
               )}
               {activeQuestion
                 && renderTags(

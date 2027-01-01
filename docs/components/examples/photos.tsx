@@ -1,4 +1,5 @@
 'use client';
+import { useState, type CSSProperties } from 'react';
 import Quiz, { type Quiz as QuizData } from 'react-quiz-component';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
@@ -31,5 +32,22 @@ const quiz: QuizData = {
 };
 
 export default function PhotosExample() {
-  return <Quiz quiz={quiz} showInstantFeedback />;
+  const [fit, setFit] = useState('contain');
+  const imageStyle = {
+    '--quiz-question-image-width': '320px',
+    '--quiz-question-image-height': '160px',
+    '--quiz-question-image-max-width': '100%',
+    '--quiz-question-image-fit': fit,
+  } as CSSProperties;
+  return (
+    <div style={imageStyle}>
+      <label>Question image fit{' '}
+        <select value={fit} onChange={(event) => setFit(event.target.value)}>
+          <option value="contain">Contain</option>
+          <option value="cover">Cover</option>
+        </select>
+      </label>
+      <Quiz quiz={quiz} showInstantFeedback />
+    </div>
+  );
 }
