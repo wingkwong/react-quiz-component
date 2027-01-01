@@ -27,6 +27,7 @@ const defaultLocale = {
   multipleSelectionTagText: 'Multiple Selection',
   pickNumberOfSelection: 'Pick <numberOfSelection>',
   marksOfQuestion: '(<marks> marks)',
+  retakeQuizBtn: 'Retake quiz',
 } satisfies AppLocale;
 
 export default defaultLocale;

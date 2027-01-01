@@ -12,8 +12,8 @@ import type { QuizController, ResultFilter } from './engine';
 
 function Core({
   controller, showDefaultResult, customResultPage, showInstantFeedback,
-  enableProgressBar, allowQuit,
-}: QuizProps & { controller: QuizController }) {
+  enableProgressBar, allowQuit, allowRetake, onRetake,
+}: QuizProps & { controller: QuizController; onRetake: () => void }) {
   const { state, actions } = controller;
   const [showIncomplete, setShowIncomplete] = useState(false);
   const questionHeading = useRef<HTMLHeadingElement>(null);
@@ -175,6 +175,13 @@ function Core({
             .replace('<questionLength>', String(questions.length))}
         </p>
       </div>
+      {allowRetake && (
+        <div className="question-btn-container">
+          <button type="button" className="retake-quiz-btn btn" onClick={onRetake}>
+            {appLocale.retakeQuizBtn ?? defaultLocale.retakeQuizBtn}
+          </button>
+        </div>
+      )}
       <QuizResultFilter
         filteredValue={filteredValue}
         handleChange={handleChange}

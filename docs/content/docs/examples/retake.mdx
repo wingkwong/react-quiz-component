@@ -1,0 +1,28 @@
+---
+title: "Retake a quiz"
+description: "Start a fresh attempt directly from the built-in results."
+---
+
+import { ExamplePreview } from '@/components/example-preview';
+import { ExampleSource } from '@/components/example-source';
+
+Props demonstrated: `allowRetake`. This example also enables question and answer shuffling, a progress bar, and a completion counter.
+
+## Try the quiz
+
+Finish both questions, then choose Practice again. The introduction returns, answers and progress are cleared, and a new shuffled attempt is prepared. The completion counter increases only when an attempt finishes.
+
+<ExamplePreview name="retake" />
+
+## How it works
+
+`allowRetake` adds a button to the built-in result page, with its label controlled by `appLocale.retakeQuizBtn`. Reset uses the latest options and clears all answers, score, attempts, filters, and timers. Shuffling runs again but can produce the same order by chance. When `disableSynopsis` is enabled, retaking starts immediately; otherwise the user sees the introduction. Keyboard focus moves to the new start button or first answer.
+
+Custom results do not receive the built-in button. Change the component's React `key` for a custom reset control, or use headless `actions.reset()`.
+
+## Implementation
+
+Copy the component and quiz data into the same directory. Next.js applications should use a client boundary.
+
+<ExampleSource name="retake" />
+<ExampleSource name="quiz" />

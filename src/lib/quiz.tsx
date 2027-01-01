@@ -10,6 +10,13 @@ const getServerSnapshot = () => false;
 
 function Quiz(props: QuizProps) {
   const { onError, renderError } = props;
+  const [attempt, setAttempt] = useState(0);
+  const container = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (attempt > 0) {
+      container.current?.querySelector<HTMLElement>('.start-quiz-btn, .answer-btn:not(:disabled)')?.focus();
+    }
+  }, [attempt]);
   // Random orders differ between server and client. Keep their initial markup
   // identical when skipping the landing screen, then reveal the prepared quiz.
   const [waitForHydration] = useState(
@@ -48,7 +55,7 @@ function Quiz(props: QuizProps) {
   if (waitForHydration && !hydrated) return null;
 
   return (
-    <div className="react-quiz-container">
+    <div className="react-quiz-container" ref={container}>
       {state.status === 'idle' ? (
         <div className="quiz-introduction">
           <h2>{quiz.quizTitle}</h2>
@@ -60,7 +67,9 @@ function Quiz(props: QuizProps) {
             </button>
           </div>
         </div>
-      ) : <Core {...props} controller={controller} />}
+      ) : <Core key={attempt} {...props} controller={controller} onRetake={() => {
+        if (actions.reset().ok) setAttempt((value) => value + 1);
+      }} />}
     </div>
   );
 }

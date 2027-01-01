@@ -16,6 +16,7 @@ const previews = {
   'callbacks': dynamic(() => import('./examples/callbacks'), { ssr: false }),
   'custom-results': dynamic(() => import('./examples/custom-results'), { ssr: false }),
   'all-questions': dynamic(() => import('./examples/all-questions'), { ssr: false }),
+  retake: dynamic(() => import('./examples/retake'), { ssr: false }),
   default: dynamic(() => import('./examples/default'), { ssr: false }),
   hook: dynamic(() => import('./examples/hook'), { ssr: false }),
   provider: dynamic(() => import('./examples/provider'), { ssr: false }),

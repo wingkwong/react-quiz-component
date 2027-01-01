@@ -17,6 +17,7 @@ const files = {
   'callbacks': 'callbacks.tsx',
   'custom-results': 'custom-results.tsx',
   'all-questions': 'all-questions.tsx',
+  retake: 'retake.tsx',
   default: 'default.tsx', hook: 'hook.tsx', provider: 'provider.tsx',
   quiz: 'quiz.ts',
   styles: 'examples.css',
