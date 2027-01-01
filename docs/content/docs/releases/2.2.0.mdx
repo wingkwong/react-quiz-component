@@ -1,0 +1,109 @@
+---
+title: "2.2.0"
+description: "Clearer quiz submission, validation and error fallbacks, responsive question images, a built-in retake action, and updated build and documentation tooling."
+---
+
+<div className="not-prose -mt-8 text-sm text-fd-muted-foreground [&+h2]:mt-6">
+  Release date: <time dateTime="2027-01-01">January 1, 2027</time>
+</div>
+
+## What's New
+
+### Clearer submission and incomplete-answer review
+
+The final question now shows **Submit quiz** instead of Next. With `allowNavigation`, an incomplete submission shows an alert and a list of questions to revisit. Selecting a question in that list moves keyboard focus to its heading and preserves existing answers.
+
+The review list follows the same rules as submission: partial or excessive multiple selections and unfinished retries remain incomplete; expired questions do not block submission. Headless consumers can read this readiness through `questionStates[].complete`, separately from whether a question has any answer selected.
+
+Customize the final button and dialogs with `appLocale.submitQuizBtn`, `appLocale.submitQuizConfirm`, and `appLocale.quizIncomplete`.
+
+See the [review-before-submitting example](../examples/review-before-submitting.mdx), [state and actions](../state-and-actions.mdx), and [locale reference](../locale.mdx).
+
+### Validate quiz data and render useful errors
+
+Use the new `validateQuiz(quiz, options?)` export to check data before rendering. It accepts unknown quiz data and returns error strings, with an empty array indicating that validation passed. Optional `timer` and `questionTimer` settings use the same validation rules as the component. Validation does not mutate or shuffle data and also works on the server.
+
+```tsx
+import { validateQuiz } from 'react-quiz-component';
+
+const errors = validateQuiz(dataFromYourApi, { timer: 60 });
+```
+
+The default component also accepts:
+
+- `onError`: reports validation errors after mounting, once per error set, including in React Strict Mode.
+- `renderError`: renders a custom fallback for invalid quiz data, including during server rendering.
+
+Both receive detached error arrays. Without a fallback, invalid quizzes continue to render nothing. The helper and default UI also validate `progressBarColor`; headless validation continues to ignore that presentation-only field. After correcting quiz data, change the component's React `key` to create a fresh session.
+
+See the [validation example](../examples/validation.mdx) and [quiz-data guide](../quiz-data.mdx#validate-before-rendering).
+
+### Responsive question-image controls
+
+Control question illustrations in both the active quiz and result review through CSS variables:
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `--quiz-question-image-width` | `auto` | Preferred image width. |
+| `--quiz-question-image-height` | `auto` | Image height; `auto` preserves the natural aspect ratio. |
+| `--quiz-question-image-max-width` | `100%` | Width limit, also capped by the available container width. |
+| `--quiz-question-image-fit` | `contain` | Image fitting; use `cover` to fill a fixed-size box with cropping. |
+
+These controls affect `questionPic`, leaving photo answer choices and Markdown images unchanged. They can be changed without resetting the quiz.
+
+Try the fit selector in the [photos example](../examples/photos.mdx), or see the [image-sizing guide](../images.mdx#question-image-dimensions).
+
+### Retake a quiz from the results
+
+Enable `allowRetake` to add **Retake quiz** to the built-in result page. Customize the label with `appLocale.retakeQuizBtn`.
+
+```tsx
+<Quiz quiz={quiz} allowRetake shuffle shuffleAnswer />
+```
+
+Retaking uses the latest quiz and options, clears answers, scores, attempts, progress, elapsed time, question deadlines, and result filters, and reruns enabled shuffling. A random order can repeat by chance. The introduction returns unless `disableSynopsis` is enabled; keyboard focus moves to Start Quiz or the first answer. `onComplete` can run once for each completed attempt.
+
+The button appears only in the built-in results. Custom result pages can restart by changing the component's React `key`; headless consumers can continue using `actions.reset()`.
+
+See the [retake example](../examples/retake.mdx) and [component reference](../component.mdx#results-and-restart).
+
+## Documentation and Regression Coverage
+
+- Added runnable validation and retake examples, including recovery from invalid data and a completed-attempt counter.
+- Expanded the review and photo examples with incomplete-question navigation, translated submission text, and interactive image fitting.
+- Added regressions for validation callbacks, server-rendered fallbacks, keyboard focus, repeated attempts, timer resets, and responsive images.
+- Verified all four improvements together, including clearing incomplete-question notices on retake and reporting invalid replacement data through the error fallback.
+
+## Dependency and Tooling Updates
+
+The versions below compare with the `2.1.1` release tag.
+
+| Package | 2.1.1 | 2.2.0 |
+| --- | --- | --- |
+| `sanitize-html` | 2.18.1 | 2.19.0 |
+| `typescript` | 6.0.3 | 7.1.2 |
+| `rollup` | 4.67.5 | 5.2.1 |
+| `@babel/core` | 8.1.0 | 8.1.9 |
+| `jsdom` | 30.1.3 | 31.3.0 |
+| `vitest` | 5.1.0 | 5.1.2 |
+| `oxlint` | 1.91.0 | 1.100.0 |
+| `pnpm` | 12.18.0 | 12.31.0 |
+| `next` (docs) | 16.4.5 | 16.5.3 |
+| `fumadocs-core` and UI (docs) | 16.18.0 | 17.0.9 |
+| `fumadocs-mdx` (docs) | 15.5.0 | 16.1.7 |
+| `@playwright/test` (docs) | 1.64.1 | 1.66.1 |
+| `lucide-react` (docs) | 1.69.0 | 1.98.0 |
+
+Other Babel and Rollup plugins, type packages, Tailwind CSS, and PostCSS are also updated. Fumadocs now uses the canonical `fumadocs-ui` package, with synchronous documentation loading preserved.
+
+The build generates declarations through the TypeScript CLI and transpiles JavaScript through Babel, replacing the Rollup TypeScript plugin that depended on the previous compiler API. Published JavaScript retains production JSX behavior. CI uses Node.js 26 and updated GitHub Actions; contributors should use Node.js 26 and the pnpm version declared in `package.json`.
+
+## Upgrading from 2.1.1
+
+```sh
+npm install react-quiz-component@2.2.0
+```
+
+React 18 and React 19 remain supported. Existing quiz data and imports continue to work, and retaking and error fallbacks are opt-in.
+
+The final navigation button now uses `submitQuizBtn` rather than `nextQuestionBtn`. If your locale previously used `nextQuestionBtn` for both Next and the final action, add a `submitQuizBtn` translation. Update UI tests that locate the final button by the old Next label. Omitted new locale keys use English defaults.
