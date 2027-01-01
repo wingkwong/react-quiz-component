@@ -1,0 +1,26 @@
+---
+title: "Validation and errors"
+description: "Validate quiz data before rendering and show a useful fallback when it is invalid."
+---
+
+import { ExamplePreview } from '@/components/example-preview';
+import { ExampleSource } from '@/components/example-source';
+
+Props demonstrated: `onError`, `renderError`. The example also uses `validateQuiz` before rendering.
+
+## Try the quiz
+
+The initial quiz has no questions. Inspect its validation message, then choose Load valid quiz to start a new session with valid data.
+
+<ExamplePreview name="validation" />
+
+## How it works
+
+`validateQuiz` returns error strings without starting a session. `renderError` displays those errors instead of the default empty output; `onError` reports them after mounting, once per error set even in Strict Mode. Changing the React `key` creates a fresh session when the source is corrected. Without either prop, invalid quizzes continue to render nothing.
+
+## Implementation
+
+Copy the component and quiz data into the same directory. In Next.js, use a client boundary for the interactive component. The validation helper itself also works on the server.
+
+<ExampleSource name="validation" />
+<ExampleSource name="quiz" />

@@ -11,7 +11,7 @@ const require = createRequire(import.meta.url);
 assert.equal(typeof document, 'undefined');
 const root = await import('react-quiz-component');
 const rootCjs = require('react-quiz-component');
-for (const name of ['useQuiz', 'QuizProvider', 'useQuizContext']) {
+for (const name of ['useQuiz', 'QuizProvider', 'useQuizContext', 'validateQuiz']) {
   assert.equal(typeof root[name], 'function');
   assert.equal(typeof rootCjs[name], 'function');
 }
@@ -28,6 +28,12 @@ assert.equal(
   renderToString(React.createElement(rootCjs.default, { quiz, disableSynopsis: true })),
 );
 for (const library of [root, rootCjs]) {
+  assert.deepEqual(library.validateQuiz(quiz), []);
+  assert.deepEqual(library.validateQuiz(null), ['Quiz must contain at least one question.']);
+  assert.match(renderToString(React.createElement(library.default, {
+    quiz: { quizTitle: 'Empty', questions: [] },
+    renderError: (errors) => React.createElement('p', null, errors.join(' ')),
+  })), /Quiz must contain at least one question/);
   function Consumer() {
     const { state } = library.useQuizContext();
     return React.createElement('span', null, state.status);

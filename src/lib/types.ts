@@ -69,6 +69,8 @@ export interface QuestionSummary {
 
 export interface QuizProps {
   quiz: Quiz;
+  onError?: (errors: readonly string[]) => void;
+  renderError?: (errors: readonly string[]) => React.ReactNode;
   shuffle?: boolean;
   shuffleAnswer?: boolean;
   showDefaultResult?: boolean;
