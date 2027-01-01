@@ -9,7 +9,7 @@
     "test": "playwright test"
   },
   "dependencies": {
-    "fumadocs-core": "17.0.9",
+    "fumadocs-core": "17.0.10",
     "fumadocs-mdx": "16.1.7",
     "fumadocs-ui": "17.0.9",
     "lucide-react": "1.98.0",
