@@ -12,6 +12,8 @@ import Quiz, { type QuizProps } from 'react-quiz-component';
 | Name | Type | Default | Required | Description |
 | :-- | :-- | :-- | :--: | :-- |
 | [`quiz`](./examples/default.mdx) | `Quiz` | None | Y | Quiz source object. |
+| [`onError`](./examples/validation.mdx) | `(errors: readonly string[]) => void` | `undefined` | N | Report invalid session data after mounting, once per error set even in Strict Mode. |
+| [`renderError`](./examples/validation.mdx) | `(errors: readonly string[]) => React.ReactNode` | `undefined` | N | Render a fallback for invalid data; omitted means render nothing. |
 | [`shuffle`](./examples/shuffled.mdx) | `boolean` | `false` | N | Shuffle questions before rendering. |
 | [`shuffleAnswer`](./examples/shuffled.mdx) | `boolean` | `false` | N | Shuffle answer choices before rendering. |
 | [`showDefaultResult`](./examples/callbacks.mdx) | `boolean` | `true` | N | Show the built-in result page when the quiz ends. |

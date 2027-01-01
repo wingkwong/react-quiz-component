@@ -2,6 +2,7 @@
 import dynamic from 'next/dynamic';
 
 const previews = {
+  validation: dynamic(() => import('./examples/validation'), { ssr: false }),
   photos: dynamic(() => import('./examples/photos'), { ssr: false }),
   audio: dynamic(() => import('./examples/audio'), { ssr: false }),
   'immediate-start': dynamic(() => import('./examples/immediate-start'), { ssr: false }),

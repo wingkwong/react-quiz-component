@@ -3,6 +3,7 @@ import path from 'node:path';
 import { ServerCodeBlock } from 'fumadocs-ui/components/codeblock.rsc';
 
 const files = {
+  validation: 'validation.tsx',
   photos: 'photos.tsx',
   audio: 'audio.tsx',
   'immediate-start': 'immediate-start.tsx',

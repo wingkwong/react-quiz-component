@@ -2,7 +2,8 @@
   "title": "Basics",
   "pages": [
     "../default",
-    "../immediate-start"
+    "../immediate-start",
+    "../validation"
   ],
   "defaultOpen": false,
   "collapsible": true
