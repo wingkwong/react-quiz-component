@@ -8,7 +8,6 @@ import commonjs from '@rollup/plugin-commonjs';
 import postcss from 'rollup-plugin-postcss';
 import peerDepsExternal from 'rollup-plugin-peer-deps-external';
 import replace from '@rollup/plugin-replace';
-import typescript from '@rollup/plugin-typescript';
 
 const globals = {
   react: 'React',
@@ -71,15 +70,6 @@ export default [
         jsnext: true,
         extensions,
       }),
-      typescript({
-        tsconfig: './tsconfig.json',
-        declaration: true,
-        declarationDir: './dist',
-        rootDir: './src/lib',
-        filterRoot: process.cwd(),
-        include: ['src/lib/**/*.ts', 'src/lib/**/*.tsx', 'src/styles.d.ts'],
-        exclude: ['**/*.test.ts', '**/*.test.tsx', '**/docs/**', '**/examples/**'],
-      }),
       replace({
         'process.env.NODE_ENV': JSON.stringify('production'),
         preventAssignment: true,
@@ -89,13 +79,15 @@ export default [
         minimize: true,
       }),
       babel({
-        babelHelpers: 'bundled',
+        // Rollup 5 filters virtual IDs out of the Babel plugin's bundled-helper hooks.
+        babelHelpers: 'inline',
         exclude: 'node_modules/**',
         extensions,
         inputSourceMap: false,
         presets: [
           '@babel/preset-env',
-          ['@babel/preset-react', { runtime: 'automatic' }],
+          '@babel/preset-typescript',
+          ['@babel/preset-react', { runtime: 'classic', development: false }],
         ],
       }),
       commonjs({
