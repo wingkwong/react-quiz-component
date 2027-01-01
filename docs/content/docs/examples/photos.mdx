@@ -21,6 +21,8 @@ Identify the shape in the first question, then select the circle image in the se
 
 Give the question image a meaningful `questionPicAlt`, and supply an `answerAltTexts` entry for every image choice in the same order. `correctAnswer` uses a one-based index, just as it does with text answers. See the [Images guide](../images.mdx) for more details.
 
+Use the Question image fit selector to compare `contain` and `cover` in a fixed-size box. The same dimensions apply in result review; photo answer choices are unaffected. See [image sizing controls](../images.mdx#question-image-dimensions).
+
 ## Implementation
 
 Copy <Link href="/images/circle.svg" prefetch={false} download>circle.svg</Link> and <Link href="/images/square.svg" prefetch={false} download>square.svg</Link> into your app's `public/images` directory. Install `react-quiz-component` and copy the component below; its quiz data is included.
