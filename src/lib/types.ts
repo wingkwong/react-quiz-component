@@ -7,6 +7,9 @@ export interface AppLocale {
   resultFilterIncorrect: string;
   resultFilterUnanswered: string;
   nextQuestionBtn: string;
+  submitQuizBtn?: string;
+  submitQuizConfirm?: string;
+  quizIncomplete?: string;
   prevQuestionBtn: string;
   quitQuizBtn?: string;
   quitQuizConfirm?: string;

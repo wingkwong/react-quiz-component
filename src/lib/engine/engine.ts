@@ -79,6 +79,9 @@ export function getQuizState(session: EngineState): QuizState {
   const { options, questions, records, status, index } = session;
   const active = status === 'active';
   const completed = status === 'completed';
+  const isComplete = (record: AnswerRecord, questionIndex: number) => record.timedOut || (record.finished
+    && (!Array.isArray(record.input)
+      || record.input.length === (questions[questionIndex].correctAnswer as number[]).length));
   const questionStates: QuestionState[] = questions.map((question, questionIndex) => {
     const record = records[questionIndex];
     const deferred = options.revealAnswerOnSubmit;
@@ -87,6 +90,7 @@ export function getQuizState(session: EngineState): QuizState {
       question, index: questionIndex, userAnswer: record.input,
       attempts: record.attempts, outcome: record.outcome, feedback: record.feedback,
       answered: isAnswered(record.input),
+      complete: isComplete(record, questionIndex),
       timedOut: record.timedOut,
       timeRemaining: record.remaining === undefined ? undefined : Math.ceil(record.remaining),
       answers: question.answers.map((value, answerIndex) => {
@@ -108,9 +112,6 @@ export function getQuizState(session: EngineState): QuizState {
   const correct = records.flatMap((record, i) => record.outcome === 'correct' ? [i] : []);
   const incorrect = records.flatMap((record, i) => record.outcome === 'incorrect' ? [i] : []);
   const unanswered = records.flatMap((record, i) => isAnswered(record.input) ? [] : [i]);
-  const isComplete = (record: AnswerRecord, questionIndex: number) => record.timedOut || (record.finished
-    && (!Array.isArray(record.input)
-      || record.input.length === (questions[questionIndex].correctAnswer as number[]).length));
   const ready = !!records[index] && isComplete(records[index], index);
   const answeredCount = records.filter((record, questionIndex) => isAnswered(record.input)
     && (!Array.isArray(record.input)
