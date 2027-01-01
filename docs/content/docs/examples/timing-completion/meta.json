@@ -3,7 +3,8 @@
   "pages": [
     "../quiz-timer",
     "../question-timer",
-    "../submit-and-quit"
+    "../submit-and-quit",
+    "../retake"
   ],
   "defaultOpen": false,
   "collapsible": true

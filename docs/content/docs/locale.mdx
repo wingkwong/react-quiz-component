@@ -38,6 +38,7 @@ const localizedQuiz = {
     multipleSelectionTagText: 'Multiple Selection',
     pickNumberOfSelection: 'Pick <numberOfSelection>',
     marksOfQuestion: '(<marks> marks)',
+    retakeQuizBtn: 'Retake quiz',
   },
 };
 ```
@@ -45,6 +46,8 @@ const localizedQuiz = {
 ## Feedback and dialog text
 
 Set each question's `messageForCorrectAnswer` and `messageForIncorrectAnswer` to customize instant-feedback messages. When those strings are missing or empty, the component uses “You are correct. Please click Next to continue.” and “Incorrect answer. Please try again.” These messages are not `appLocale` keys.
+
+The optional built-in retake button uses `retakeQuizBtn`.
 
 The optional early-quit button and its confirmation use `quitQuizBtn` and `quitQuizConfirm`.
 

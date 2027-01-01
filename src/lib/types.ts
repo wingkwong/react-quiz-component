@@ -25,6 +25,7 @@ export interface AppLocale {
   multipleSelectionTagText: string;
   pickNumberOfSelection: string;
   marksOfQuestion: string;
+  retakeQuizBtn?: string;
 }
 
 export type QuestionType = 'text' | 'photo';
@@ -91,6 +92,7 @@ export interface QuizProps {
   allowPauseTimer?: boolean;
   enableProgressBar?: boolean;
   allowQuit?: boolean;
+  allowRetake?: boolean;
 }
 
 export interface InstantFeedbackProps {
