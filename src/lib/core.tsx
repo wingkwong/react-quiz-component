@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import ProgressBar from './core-components/progress-bar';
 import QuizResultFilter from './core-components/quiz-result-filter';
 import { rawMarkup } from './core-components/helpers';
@@ -12,9 +12,12 @@ import type { QuizController, ResultFilter } from './engine';
 
 function Core({
   controller, showDefaultResult, customResultPage, showInstantFeedback,
-  enableProgressBar, allowQuit,
-}: QuizProps & { controller: QuizController }) {
+  enableProgressBar, allowQuit, allowRetake, onRetake,
+}: QuizProps & { controller: QuizController; onRetake: () => void }) {
   const { state, actions } = controller;
+  const [showIncomplete, setShowIncomplete] = useState(false);
+  const questionHeading = useRef<HTMLHeadingElement>(null);
+  const incompleteQuestions = state.questionStates.filter((question) => !question.complete);
   const {
     questions, currentQuestionIndex, currentQuestion: activeQuestion,
     appLocale, correct, timer, timeRemaining, questionTimer, questionTimeRemaining, timeTaken,
@@ -36,8 +39,9 @@ function Core({
     if (currentQuestionIndex < questions.length - 1) {
       actions.nextQuestion();
     } else if (!state.canSubmit) {
-      alert('Quiz is incomplete');
-    } else if (!allowNavigation || confirm('You have finished all the questions. Submit Quiz now?')) {
+      setShowIncomplete(true);
+      alert(appLocale.quizIncomplete ?? defaultLocale.quizIncomplete);
+    } else if (!allowNavigation || confirm(appLocale.submitQuizConfirm ?? defaultLocale.submitQuizConfirm)) {
       actions.submitQuiz();
     }
   };
@@ -122,7 +126,7 @@ function Core({
               <span className="question-marks">{appLocale.marksOfQuestion.replace('<marks>', String(question.point))}</span>
             </h3>
             {question.questionPic && (
-              <img src={question.questionPic} alt={question.questionPicAlt ?? 'Question illustration'} />
+              <img className="question-image" src={question.questionPic} alt={question.questionPicAlt ?? 'Question illustration'} />
             )}
             {renderTags(
               questionAnswerSelectionType,
@@ -171,6 +175,13 @@ function Core({
             .replace('<questionLength>', String(questions.length))}
         </p>
       </div>
+      {allowRetake && (
+        <div className="question-btn-container">
+          <button type="button" className="retake-quiz-btn btn" onClick={onRetake}>
+            {appLocale.retakeQuizBtn ?? defaultLocale.retakeQuizBtn}
+          </button>
+        </div>
+      )}
       <QuizResultFilter
         filteredValue={filteredValue}
         handleChange={handleChange}
@@ -222,13 +233,13 @@ function Core({
         <div className="question-wrapper-body">
           {isRunning ? (
             <>
-              <h3>
+              <h3 ref={questionHeading} tabIndex={-1}>
                 <span dangerouslySetInnerHTML={rawMarkup(activeQuestion?.question ?? '')} />
                 {' '}
                 <span className="question-marks">{appLocale.marksOfQuestion.replace('<marks>', String(activeQuestion?.point))}</span>
               </h3>
               {activeQuestion && activeQuestion.questionPic && (
-                <img src={activeQuestion.questionPic} alt={activeQuestion.questionPicAlt ?? 'Question illustration'} />
+                <img className="question-image" src={activeQuestion.questionPic} alt={activeQuestion.questionPicAlt ?? 'Question illustration'} />
               )}
               {activeQuestion
                 && renderTags(
@@ -246,6 +257,20 @@ function Core({
                 />
               </div>
               {activeQuestion && renderAnswers()}
+              {showIncomplete && allowNavigation && incompleteQuestions.length > 0 && (
+                <section className="quiz-incomplete" aria-label={appLocale.quizIncomplete ?? defaultLocale.quizIncomplete} aria-live="polite">
+                  <p>{appLocale.quizIncomplete ?? defaultLocale.quizIncomplete}</p>
+                  <div className="question-btn-container">
+                    {incompleteQuestions.map(({ index }) => (
+                      <button key={index} type="button" className="btn" onClick={() => {
+                        if (actions.goToQuestion(index).ok) questionHeading.current?.focus();
+                      }}>
+                        {appLocale.question} {index + 1}
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              )}
               {(state.canGoNext || state.canSubmit || allowNavigation) && (
                 <div className="question-btn-container">
                   {allowNavigation && currentQuestionIndex > 0 && (
@@ -263,7 +288,8 @@ function Core({
                     className="next-question-btn btn"
                     type="button"
                   >
-                    {appLocale.nextQuestionBtn}
+                    {currentQuestionIndex === questions.length - 1
+                      ? appLocale.submitQuizBtn ?? defaultLocale.submitQuizBtn : appLocale.nextQuestionBtn}
                   </button>
                 </div>
               )}

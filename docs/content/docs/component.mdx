@@ -12,6 +12,8 @@ import Quiz, { type QuizProps } from 'react-quiz-component';
 | Name | Type | Default | Required | Description |
 | :-- | :-- | :-- | :--: | :-- |
 | [`quiz`](./examples/default.mdx) | `Quiz` | None | Y | Quiz source object. |
+| [`onError`](./examples/validation.mdx) | `(errors: readonly string[]) => void` | `undefined` | N | Report invalid session data after mounting, once per error set even in Strict Mode. |
+| [`renderError`](./examples/validation.mdx) | `(errors: readonly string[]) => React.ReactNode` | `undefined` | N | Render a fallback for invalid data; omitted means render nothing. |
 | [`shuffle`](./examples/shuffled.mdx) | `boolean` | `false` | N | Shuffle questions before rendering. |
 | [`shuffleAnswer`](./examples/shuffled.mdx) | `boolean` | `false` | N | Shuffle answer choices before rendering. |
 | [`showDefaultResult`](./examples/callbacks.mdx) | `boolean` | `true` | N | Show the built-in result page when the quiz ends. |
@@ -28,13 +30,16 @@ import Quiz, { type QuizProps } from 'react-quiz-component';
 | [`questionTimer`](./examples/question-timer.mdx) | `number` | `undefined` | N | Time budget per question in seconds, at least `1`. Expiry locks the question and advances; the final expiry completes the quiz. |
 | [`allowPauseTimer`](./examples/quiz-timer.mdx) | `boolean` | `false` | N | Allow pausing and resuming when `timer` or `questionTimer` is set. |
 | [`allowQuit`](./examples/submit-and-quit.mdx) | `boolean` | `false` | N | Show a confirmed Submit and quit action, including while paused, to finish with partial results. |
+| [`allowRetake`](./examples/retake.mdx) | `boolean` | `false` | N | Show a localized Retake quiz button in the built-in results, starting a fresh session. |
 | [`enableProgressBar`](./examples/default.mdx) | `boolean` | `false` | N | Show a progress bar above the quiz. |
 
 ## Results and restart
 
 The default result page shows scores, explanations, correct answers, and filters for all, correct, incorrect, and unanswered questions. To supply your own result view, set `showDefaultResult={false}` and provide `customResultPage`. Set `showDefaultResult={false}` without a custom renderer to hide the result body while handling completion through `onComplete`. Supplying `customResultPage` while leaving `showDefaultResult` enabled suppresses both result bodies, so always pair the two props for custom results.
 
-The default component has no reset prop. Change its React `key` to remount it and start a new session. Props that configure the engine are captured when a session is created.
+Enable `allowRetake` to show Retake quiz in the built-in results. It uses the existing reset action: answers, score, attempts, progress, elapsed time, question deadlines, and result filters are cleared. The latest quiz/options are used, and enabled shuffling runs again (the random order may happen to repeat). The introduction returns unless `disableSynopsis` is enabled; keyboard focus moves to Start Quiz or the first answer. `onComplete` can fire once for each completed attempt.
+
+The button appears only in the built-in results. Custom result renderers can remount `Quiz` by changing its React `key`; headless interfaces can call `actions.reset()`. Props that configure the engine are captured when a session is created.
 
 See [Quiz behavior](./features.mdx) for combinations, [callbacks](./callbacks.mdx) for payloads, and [Locale](./locale.mdx) for text overrides.
 

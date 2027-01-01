@@ -1,4 +1,4 @@
-import type { Question } from '../types';
+import type { Question, Quiz } from '../types';
 import type { UseQuizOptions } from './types';
 
 export function validateOptions({ quiz, timer, questionTimer }: UseQuizOptions): string[] {
@@ -66,6 +66,19 @@ export function validateOptions({ quiz, timer, questionTimer }: UseQuizOptions):
     }
   });
   return errors;
+}
+
+export function validateProgressBarColor(color: unknown): string[] {
+  return color === undefined || (typeof color === 'string' && /^#([a-fA-F0-9]{6}|[a-fA-F0-9]{3})$/.test(color))
+    ? [] : ['progressBarColor must be a three- or six-digit hex color.'];
+}
+
+/** Validate quiz data and default UI options without rendering or shuffling. */
+export function validateQuiz(quiz: unknown, options: Pick<UseQuizOptions, 'timer' | 'questionTimer'> = {}): string[] {
+  return [
+    ...validateOptions({ ...options, quiz: quiz as Quiz }),
+    ...validateProgressBarColor((quiz as Quiz | null | undefined)?.progressBarColor),
+  ];
 }
 
 function shuffle<T>(values: T[]): T[] {

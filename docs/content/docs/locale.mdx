@@ -1,6 +1,6 @@
 ---
 title: "Locale"
-description: "Adapt the default quiz labels to your audience with partial locale overrides and dynamic placeholders. Customize question feedback separately, and learn which built-in dialogs require a headless interface if you need translated text."
+description: "Adapt the default quiz labels to your audience with partial locale overrides and dynamic placeholders. Customize question feedback separately, and learn how to translate submission dialogs."
 ---
 
 ## Locale overrides
@@ -19,6 +19,9 @@ const localizedQuiz = {
     resultFilterIncorrect: 'Incorrect',
     resultFilterUnanswered: 'Unanswered',
     nextQuestionBtn: 'Next',
+    submitQuizBtn: 'Submit quiz',
+    submitQuizConfirm: 'You have finished all the questions. Submit Quiz now?',
+    quizIncomplete: 'Quiz is incomplete',
     prevQuestionBtn: 'Prev',
     quitQuizBtn: 'Submit and quit',
     quitQuizConfirm: 'Submit your answers and quit the quiz?',
@@ -35,6 +38,7 @@ const localizedQuiz = {
     multipleSelectionTagText: 'Multiple Selection',
     pickNumberOfSelection: 'Pick <numberOfSelection>',
     marksOfQuestion: '(<marks> marks)',
+    retakeQuizBtn: 'Retake quiz',
   },
 };
 ```
@@ -43,8 +47,10 @@ const localizedQuiz = {
 
 Set each question's `messageForCorrectAnswer` and `messageForIncorrectAnswer` to customize instant-feedback messages. When those strings are missing or empty, the component uses “You are correct. Please click Next to continue.” and “Incorrect answer. Please try again.” These messages are not `appLocale` keys.
 
+The optional built-in retake button uses `retakeQuizBtn`.
+
 The optional early-quit button and its confirmation use `quitQuizBtn` and `quitQuizConfirm`.
 
-The default UI's incomplete-quiz alert and submit-confirmation dialog also use fixed English text. Use a headless renderer if you need custom or translated dialogs. Quiz titles, synopsis, question content, explanations, and segment labels come from your quiz data.
+The final question uses `submitQuizBtn`. Translate the incomplete-quiz alert and review list with `quizIncomplete`, and the submit-confirmation dialog with `submitQuizConfirm`. Incomplete-question buttons use the `question` label and a one-based number. Use a headless renderer if you need custom dialogs. Quiz titles, synopsis, question content, explanations, and segment labels come from your quiz data.
 
 The headless API exposes merged labels in `state.appLocale`; it does not render or interpolate them for your custom UI.

@@ -7,6 +7,9 @@ export interface AppLocale {
   resultFilterIncorrect: string;
   resultFilterUnanswered: string;
   nextQuestionBtn: string;
+  submitQuizBtn?: string;
+  submitQuizConfirm?: string;
+  quizIncomplete?: string;
   prevQuestionBtn: string;
   quitQuizBtn?: string;
   quitQuizConfirm?: string;
@@ -22,6 +25,7 @@ export interface AppLocale {
   multipleSelectionTagText: string;
   pickNumberOfSelection: string;
   marksOfQuestion: string;
+  retakeQuizBtn?: string;
 }
 
 export type QuestionType = 'text' | 'photo';
@@ -69,6 +73,8 @@ export interface QuestionSummary {
 
 export interface QuizProps {
   quiz: Quiz;
+  onError?: (errors: readonly string[]) => void;
+  renderError?: (errors: readonly string[]) => React.ReactNode;
   shuffle?: boolean;
   shuffleAnswer?: boolean;
   showDefaultResult?: boolean;
@@ -86,6 +92,7 @@ export interface QuizProps {
   allowPauseTimer?: boolean;
   enableProgressBar?: boolean;
   allowQuit?: boolean;
+  allowRetake?: boolean;
 }
 
 export interface InstantFeedbackProps {

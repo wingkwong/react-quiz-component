@@ -70,7 +70,7 @@ Supply at least one question with nonempty question text and a nonempty array of
 
 `nrOfQuestions` must be a positive integer. Values larger than the available question count use all available questions. All supplied questions are validated, including those outside the selected subset. Shuffling happens before taking that subset. Original quiz objects are not mutated.
 
-`timer`, when supplied, must be finite and at least 1 second. The default component renders nothing for invalid quiz options or an invalid `progressBarColor`; headless state exposes quiz/timer validation errors with `status: 'invalid'`. The headless engine does not validate the presentation-only `progressBarColor`. Progress colors in the default UI must be three- or six-digit hex strings.
+`timer`, when supplied, must be finite and at least 1 second. The default component renders nothing for invalid quiz options or an invalid `progressBarColor` unless you supply `renderError`. Use `onError` to report errors after mounting; callbacks receive a detached array once per error set, including in React Strict Mode. Headless state exposes quiz/timer validation errors with `status: 'invalid'`. The headless engine does not validate the presentation-only `progressBarColor`. Progress colors in the default UI must be three- or six-digit hex strings.
 
 ## Scoring
 
@@ -79,3 +79,16 @@ Omitted points count as zero. Prefer numeric points; string points are parsed as
 `questionIndex` is an optional exported field assigned to prepared questions by the engine (one-based). Headless navigation indexes are zero-based; answer numbers are one-based.
 
 See [Images](./images.mdx), [Markdown](./markdown.mdx), and [Locale](./locale.mdx) for presentation data.
+
+## Validate before rendering
+
+`validateQuiz(quiz, { timer, questionTimer }?)` accepts unknown quiz data and returns an array of error messages. An empty array means the data passes the same checks used by the default component, including `progressBarColor`. Validation does not mutate, shuffle, or start a quiz and can run on the server. It is not a TypeScript type guard.
+
+```tsx
+import { validateQuiz } from 'react-quiz-component';
+
+const errors = validateQuiz(dataFromYourApi, { timer: 60 });
+if (errors.length) console.log(errors);
+```
+
+See the [validation example](./examples/validation.mdx) for a fallback and callback. Quiz data remains fixed per session: change the component's React `key` after correcting data to create a new session. `renderError` works during server rendering; `onError` runs only after mounting. Callback identity changes do not repeat an already reported error set.

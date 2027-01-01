@@ -16,7 +16,7 @@ test('question images and photo answers load and score correctly', async ({ page
   await demo.getByRole('button', { name: 'Next', exact: true }).click();
   await expect(demo.getByRole('button', { name: 'Purple square', exact: true })).toBeVisible();
   await demo.getByRole('button', { name: 'Blue circle', exact: true }).click();
-  await demo.getByRole('button', { name: 'Next', exact: true }).click();
+  await demo.getByRole('button', { name: 'Submit quiz', exact: true }).click();
   await expect(demo.getByText('You scored 20 out of 20.', { exact: true })).toBeVisible();
   await expect(demo.getByRole('img')).toHaveCount(3);
   await expect.poll(() => demo.locator('img').evaluateAll((images) => images.every((img) => img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0))).toBe(true);
@@ -52,7 +52,7 @@ test('audio clip plays with a transcript and appears in result review', async ({
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await demo.screenshot({ path: testInfo.outputPath('audio-mobile.png') });
   await demo.getByRole('button', { name: 'Two tones', exact: true }).click();
-  await demo.getByRole('button', { name: 'Next', exact: true }).click();
+  await demo.getByRole('button', { name: 'Submit quiz', exact: true }).click();
   await expect(demo.getByText('You scored 10 out of 10.', { exact: true })).toBeVisible();
   await expect(player).toHaveCount(1);
   await expect(player).toHaveJSProperty('paused', true);

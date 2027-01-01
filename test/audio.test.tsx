@@ -38,7 +38,7 @@ it('stops playback on pause, completion and unmount, and includes audio in resul
   const stop = vi.fn();
   (resumedAudio as HTMLAudioElement).pause = stop;
   fireEvent.click(screen.getByRole('button', { name: 'B' }));
-  fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Submit quiz' }));
   expect(stop).toHaveBeenCalledTimes(1);
   const resultAudio = screen.getByLabelText('Listen to the first question');
   expect(resultAudio).not.toBe(resumedAudio);

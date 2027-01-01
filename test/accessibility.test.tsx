@@ -26,7 +26,7 @@ describe('accessible quiz controls', () => {
     const correct = screen.getByRole('button', { name: 'Red square' });
     expect(within(correct).getByRole('img').getAttribute('src')).toBe('/square.png');
     fireEvent.click(correct);
-    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Submit quiz' }));
     expect(screen.getByRole('button', { name: 'Red square' }).className).toContain('correct');
     expect(screen.getByAltText('Blue circle').getAttribute('src')).toBe('/circle.png');
   });

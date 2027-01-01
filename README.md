@@ -45,6 +45,8 @@ Read the [documentation](https://wingkwong.github.io/react-quiz-component/) for 
 
 ## Development
 
+Use Node.js 26 and the pnpm version declared in `package.json`. The build emits declarations with the TypeScript CLI and bundles JavaScript with Rollup and Babel.
+
 ```sh
 pnpm install
 pnpm dev               # Builds the local library, then starts docs on localhost:3000

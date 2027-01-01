@@ -407,6 +407,13 @@
   border-radius: 8px;
 }
 
+.react-quiz-container .question-image {
+  inline-size: var(--quiz-question-image-width, auto);
+  block-size: var(--quiz-question-image-height, auto);
+  max-inline-size: min(100%, var(--quiz-question-image-max-width, 100%));
+  object-fit: var(--quiz-question-image-fit, contain);
+}
+
 .react-quiz-container .question-wrapper-body > img {
   margin-block: 16px;
 }

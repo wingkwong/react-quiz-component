@@ -4,7 +4,7 @@ import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
 
 const docs = defineDocs({
   dir: 'content/docs',
-  docs: { schema: pageSchema },
+  docs: { schema: pageSchema, async: false },
   meta: { schema: metaSchema },
 });
 

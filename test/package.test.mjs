@@ -11,13 +11,16 @@ const require = createRequire(import.meta.url);
 assert.equal(typeof document, 'undefined');
 const root = await import('react-quiz-component');
 const rootCjs = require('react-quiz-component');
-for (const name of ['useQuiz', 'QuizProvider', 'useQuizContext']) {
+for (const name of ['useQuiz', 'QuizProvider', 'useQuizContext', 'validateQuiz']) {
   assert.equal(typeof root[name], 'function');
   assert.equal(typeof rootCjs[name], 'function');
 }
 assert.equal(typeof root.default, 'function');
 assert.equal(typeof rootCjs.default, 'function');
 assert.equal(typeof rootCjs, 'function');
+for (const entry of ['dist/index.js', 'dist/index.mjs']) {
+  assert.doesNotMatch(readFileSync(entry, 'utf8'), /react\/jsx-dev-runtime/, 'Published bundles must use production JSX');
+}
 assert.equal(rootCjs, rootCjs.default);
 const quiz = {
   quizTitle: 'Server quiz',
@@ -28,6 +31,12 @@ assert.equal(
   renderToString(React.createElement(rootCjs.default, { quiz, disableSynopsis: true })),
 );
 for (const library of [root, rootCjs]) {
+  assert.deepEqual(library.validateQuiz(quiz), []);
+  assert.deepEqual(library.validateQuiz(null), ['Quiz must contain at least one question.']);
+  assert.match(renderToString(React.createElement(library.default, {
+    quiz: { quizTitle: 'Empty', questions: [] },
+    renderError: (errors) => React.createElement('p', null, errors.join(' ')),
+  })), /Quiz must contain at least one question/);
   function Consumer() {
     const { state } = library.useQuizContext();
     return React.createElement('span', null, state.status);
@@ -91,8 +100,11 @@ try {
 } finally {
   rmSync(cache, { recursive: true, force: true });
 }
+const typescriptManifest = require.resolve('typescript/package.json');
+const typescriptBin = JSON.parse(readFileSync(typescriptManifest, 'utf8')).bin.tsc;
+const typescriptCli = path.resolve(path.dirname(typescriptManifest), typescriptBin);
 for (const resolution of [[], ['--module', 'preserve', '--moduleResolution', 'bundler']]) {
-  const types = spawnSync(process.execPath, [require.resolve('typescript/bin/tsc'), '-p', 'test/tsconfig.package.json', ...resolution], { encoding: 'utf8' });
+  const types = spawnSync(process.execPath, [typescriptCli, '-p', 'test/tsconfig.package.json', ...resolution], { encoding: 'utf8' });
   assert.equal(types.status, 0, types.stdout + types.stderr);
 }
 console.log('Package checks passed: ESM, CommonJS, root-only exports, SSR, no styles on import, TypeScript declarations, and example-free bundles/package.');

@@ -20,3 +20,9 @@ createElement(Quiz, { quiz: data, showCorrectAnswer: true });
 const revealOptions: library.UseQuizOptions = { quiz: data, showCorrectAnswer: true };
 void revealOptions;
 createElement(Quiz, { quiz: data, questionTimer: 30 });
+
+import { validateQuiz } from 'react-quiz-component';
+const errors: string[] = validateQuiz({ questions: [] }, { questionTimer: 10 });
+createElement(Quiz, { quiz: data, onError: (errors) => console.log(errors), renderError: (errors) => errors.join(', ') });
+void errors;
+createElement(Quiz, { quiz: data, allowRetake: true });

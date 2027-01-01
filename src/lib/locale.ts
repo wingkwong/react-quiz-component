@@ -9,6 +9,9 @@ const defaultLocale = {
   resultFilterIncorrect: 'Incorrect',
   resultFilterUnanswered: 'Unanswered',
   nextQuestionBtn: 'Next',
+  submitQuizBtn: 'Submit quiz',
+  submitQuizConfirm: 'You have finished all the questions. Submit Quiz now?',
+  quizIncomplete: 'Quiz is incomplete',
   prevQuestionBtn: 'Prev',
   quitQuizBtn: 'Submit and quit',
   quitQuizConfirm: 'Submit your answers and quit the quiz?',
@@ -24,6 +27,7 @@ const defaultLocale = {
   multipleSelectionTagText: 'Multiple Selection',
   pickNumberOfSelection: 'Pick <numberOfSelection>',
   marksOfQuestion: '(<marks> marks)',
+  retakeQuizBtn: 'Retake quiz',
 } satisfies AppLocale;
 
 export default defaultLocale;

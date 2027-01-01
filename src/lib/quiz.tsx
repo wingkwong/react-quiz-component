@@ -1,6 +1,7 @@
-import React, { useEffect, useState, useSyncExternalStore } from 'react';
+import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import Core from './core';
 import { useQuiz } from './engine';
+import { validateProgressBarColor } from './engine/prepare';
 import type { QuizProps } from './types';
 
 const subscribe = () => () => {};
@@ -8,6 +9,14 @@ const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
 
 function Quiz(props: QuizProps) {
+  const { onError, renderError } = props;
+  const [attempt, setAttempt] = useState(0);
+  const container = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (attempt > 0) {
+      container.current?.querySelector<HTMLElement>('.start-quiz-btn, .answer-btn:not(:disabled)')?.focus();
+    }
+  }, [attempt]);
   // Random orders differ between server and client. Keep their initial markup
   // identical when skipping the landing screen, then reveal the prepared quiz.
   const [waitForHydration] = useState(
@@ -33,12 +42,20 @@ function Quiz(props: QuizProps) {
   });
   const { state, actions } = controller;
   const { quiz, appLocale, questions } = state;
-  if ((waitForHydration && !hydrated) || state.status === 'invalid') return null;
-  if (quiz.progressBarColor !== undefined && (typeof quiz.progressBarColor !== 'string'
-    || !/^#([a-fA-F0-9]{6}|[a-fA-F0-9]{3})$/.test(quiz.progressBarColor))) return null;
+  const errors = useMemo(() => [...state.errors, ...validateProgressBarColor(quiz.progressBarColor)],
+    [state.errors, quiz.progressBarColor]);
+  const reportedErrors = useRef<readonly string[] | null>(null);
+  useEffect(() => {
+    if (errors.length && onError && reportedErrors.current !== errors) {
+      reportedErrors.current = errors;
+      onError([...errors]);
+    }
+  }, [errors, onError]);
+  if (errors.length) return renderError?.([...errors]) ?? null;
+  if (waitForHydration && !hydrated) return null;
 
   return (
-    <div className="react-quiz-container">
+    <div className="react-quiz-container" ref={container}>
       {state.status === 'idle' ? (
         <div className="quiz-introduction">
           <h2>{quiz.quizTitle}</h2>
@@ -50,7 +67,9 @@ function Quiz(props: QuizProps) {
             </button>
           </div>
         </div>
-      ) : <Core {...props} controller={controller} />}
+      ) : <Core key={attempt} {...props} controller={controller} onRetake={() => {
+        if (actions.reset().ok) setAttempt((value) => value + 1);
+      }} />}
     </div>
   );
 }

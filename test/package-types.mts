@@ -34,3 +34,9 @@ const audioData: QuizData = { quizTitle: 'Listening', questions: [{
   answers: ['Hello', 'Goodbye'], correctAnswer: '1',
 }] };
 createElement(Quiz, { quiz: audioData });
+
+import { validateQuiz } from 'react-quiz-component';
+const errors: string[] = validateQuiz({ questions: [] }, { questionTimer: 10 });
+createElement(Quiz, { quiz: data, onError: (errors) => console.log(errors), renderError: (errors) => errors.join(', ') });
+void errors;
+createElement(Quiz, { quiz: data, allowRetake: true });
