@@ -39,7 +39,7 @@ for (const name of ['default', 'hook', 'provider']) {
       await expect(demo.getByRole('button', { name: 'useState', exact: true })).toHaveAttribute('aria-pressed', 'true');
       await demo.getByRole('button', { name: 'Next question' }).click();
     }
-    await demo.getByRole('button', { name: name === 'default' ? 'Next' : 'Finish quiz', exact: true }).click();
+    await demo.getByRole('button', { name: name === 'default' ? 'Submit quiz' : 'Finish quiz', exact: true }).click();
     await expect(demo.getByText(name === 'default' ? 'You scored 30 out of 30.' : 'Score: 30 / 30', { exact: true })).toBeVisible();
     if (name === 'default') {
       const filter = demo.locator('.filter-dropdown-select');

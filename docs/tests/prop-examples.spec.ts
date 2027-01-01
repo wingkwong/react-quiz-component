@@ -13,7 +13,7 @@ async function openExample(page: Page, name: string, start = true) {
 async function finishSecondQuestion(demo: Locator) {
   await demo.getByRole('button', { name: 'createRoot', exact: true }).click();
   await demo.getByRole('button', { name: 'renderToString', exact: true }).click();
-  await demo.getByRole('button', { name: 'Next', exact: true }).click();
+  await demo.getByRole('button', { name: 'Submit quiz', exact: true }).click();
 }
 
 test('examples sidebar groups collapse with keyboard and expand for the active page', async ({ page }, testInfo) => {
@@ -100,7 +100,7 @@ test('shuffled quizzes preserve scoring and restart as a fresh session', async (
       await demo.getByRole('button', { name: 'createRoot', exact: true }).click();
       await demo.getByRole('button', { name: 'renderToString', exact: true }).click();
     }
-    await demo.getByRole('button', { name: 'Next', exact: true }).click();
+    await demo.getByRole('button', { name: question === 0 ? 'Next' : 'Submit quiz', exact: true }).click();
   }
   await expect(demo.getByText('You scored 30 out of 30.', { exact: true })).toBeVisible();
   await demo.getByRole('button', { name: 'Restart quiz' }).click();
@@ -143,10 +143,13 @@ test('deferred review edits answers and confirms complete submission', async ({ 
   await demo.getByRole('button', { name: 'Next', exact: true }).click();
   page.once('dialog', async (dialog) => {
     expect(dialog.type()).toBe('alert');
-    expect(dialog.message()).toBe('Quiz is incomplete');
+    expect(dialog.message()).toBe('Please finish the highlighted questions.');
     await dialog.accept();
   });
-  await demo.getByRole('button', { name: 'Next', exact: true }).click();
+  await demo.getByRole('button', { name: 'Submit quiz', exact: true }).click();
+  await expect(demo.getByRole('region')).toContainText('Please finish the highlighted questions.');
+  await demo.getByRole('button', { name: 'Question 2', exact: true }).click();
+  await expect(demo.getByRole('heading', { level: 3 }).first()).toBeFocused();
   await demo.getByRole('button', { name: 'Prev', exact: true }).click();
   await expect(demo.getByRole('button', { name: 'useEffect', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await demo.getByRole('button', { name: 'useState', exact: true }).click();

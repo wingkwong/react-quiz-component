@@ -21,7 +21,7 @@ describe('default UI compatibility', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Next' }));
     fireEvent.click(screen.getByRole('button', { name: 'X' }));
     fireEvent.click(screen.getByRole('button', { name: 'Z' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Submit quiz' }));
     expect(screen.getByText(label ?? 'Explanation')).toBeTruthy();
     expect(container.querySelectorAll('.explanation')).toHaveLength(1);
     expect(container.querySelector('.explanation-content')?.textContent).toBe(explanation);
@@ -40,7 +40,7 @@ describe('default UI compatibility', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Y' }));
     fireEvent.click(screen.getByRole('button', { name: 'Next' }));
     fireEvent.click(screen.getByRole('button', { name: 'B' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Submit quiz' }));
     expect(screen.getByText('You scored 15 out of 15.')).toBeTruthy();
     expect(onComplete).toHaveBeenCalledTimes(1);
   });
@@ -70,7 +70,7 @@ describe('default UI compatibility', () => {
     expect(progress.getAttribute('value')).toBe('50');
     fireEvent.click(screen.getByRole('button', { name: 'X' }));
     fireEvent.click(screen.getByRole('button', { name: 'Z' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Submit quiz' }));
     expect(progress.getAttribute('value')).toBe('100');
   });
 
@@ -89,7 +89,7 @@ describe('default UI compatibility', () => {
   it('renders the introduction, feedback, progress, scores and custom locale', () => {
     const onComplete = vi.fn();
     const onQuestionSubmit = vi.fn();
-    const source = { ...singleQuiz, appLocale: { startQuizBtn: 'Begin', nextQuestionBtn: 'Finish' } };
+    const source = { ...singleQuiz, appLocale: { startQuizBtn: 'Begin', submitQuizBtn: 'Finish' } };
     const { container } = render(<StrictMode><Quiz quiz={source} showInstantFeedback enableProgressBar onComplete={onComplete} onQuestionSubmit={onQuestionSubmit} /></StrictMode>);
     expect(screen.getByText('Introduction')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Begin' }));
@@ -109,15 +109,15 @@ describe('default UI compatibility', () => {
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
     const onComplete = vi.fn();
     render(<Quiz quiz={singleQuiz} disableSynopsis allowNavigation revealAnswerOnSubmit onComplete={onComplete} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Submit quiz' }));
     expect(alert).toHaveBeenCalledWith('Quiz is incomplete');
     expect(confirm).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: 'B' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Submit quiz' }));
     expect(confirm).toHaveBeenCalledTimes(1);
     expect(onComplete).not.toHaveBeenCalled();
     confirm.mockReturnValue(true);
-    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Submit quiz' }));
     expect(onComplete).toHaveBeenCalledTimes(1);
   });
 
@@ -135,7 +135,7 @@ describe('default UI compatibility', () => {
     expect(onQuestionSubmit).toHaveBeenCalledTimes(1);
     fireEvent.click(screen.getByRole('button', { name: 'X' }));
     fireEvent.click(screen.getByRole('button', { name: 'Z' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Submit quiz' }));
     expect(screen.getByText('Custom score: 15')).toBeTruthy();
     expect(onQuestionSubmit).toHaveBeenCalledTimes(2);
     expect(screen.queryByText('You scored 15 out of 15.')).toBeNull();

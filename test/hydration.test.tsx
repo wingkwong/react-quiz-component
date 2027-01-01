@@ -32,11 +32,11 @@ describe.each([false, true])('shuffled hydration with disableSynopsis=%s', (disa
       if (shuffling.shuffleAnswer) {
         expect(container.querySelector('.answer-content')?.textContent).toBe(shuffling.shuffle ? 'Y' : 'B');
       }
-      for (const multiple of shuffling.shuffle ? [true, false] : [false, true]) {
+      for (const [index, multiple] of (shuffling.shuffle ? [true, false] : [false, true]).entries()) {
         for (const answer of multiple ? ['X', 'Z'] : ['B']) {
           fireEvent.click(view.getByRole('button', { name: answer }));
         }
-        fireEvent.click(view.getByRole('button', { name: 'Next' }));
+        fireEvent.click(view.getByRole('button', { name: index === 0 ? 'Next' : 'Submit quiz' }));
       }
       expect(view.getByText('You scored 15 out of 15.')).toBeTruthy();
       expect(onRecoverableError).not.toHaveBeenCalled();

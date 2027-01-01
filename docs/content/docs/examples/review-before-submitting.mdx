@@ -10,13 +10,13 @@ Props demonstrated: `revealAnswerOnSubmit`, `allowNavigation`. Every example als
 
 ## Try the quiz
 
-Select an answer, use Next and Prev to review it, then change your choice. Select two answers on the second question and press Next to confirm submission.
+Select an answer, use Next and Prev to review it, then change your choice. Select two answers on the second question and press Submit quiz to confirm submission. Try submitting with missing answers to reveal buttons that jump to incomplete questions.
 
 <ExamplePreview name="review-before-submitting" />
 
 ## How it works
 
-`revealAnswerOnSubmit` keeps correctness hidden until completion and lets you edit selections. It takes precedence over immediate feedback and correct-answer highlighting. `allowNavigation` permits skipping and revisiting questions, but submission requires complete answers. An incomplete submission shows an alert; a complete submission asks for confirmation.
+`revealAnswerOnSubmit` keeps correctness hidden until completion and lets you edit selections. It takes precedence over immediate feedback and correct-answer highlighting. `allowNavigation` permits skipping and revisiting questions, but submission requires complete answers. An incomplete submission shows an alert and a list of questions to revisit; a complete submission asks for confirmation. The example overrides `submitQuizBtn`, `submitQuizConfirm`, and `quizIncomplete` through `quiz.appLocale`.
 
 ## Implementation
 

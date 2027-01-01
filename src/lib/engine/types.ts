@@ -46,6 +46,7 @@ export interface QuestionState {
   readonly outcome: AnswerFeedback;
   readonly feedback: AnswerFeedback;
   readonly answered: boolean;
+  readonly complete: boolean;
   readonly timedOut: boolean;
   readonly timeRemaining: number | undefined;
   readonly answers: readonly AnswerState[];
